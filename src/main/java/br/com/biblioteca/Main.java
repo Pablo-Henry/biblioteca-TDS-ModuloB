@@ -61,7 +61,7 @@ public class Main {
     }
 
     private void testarEmprestimoEPrazo() {
-        secao("Empréstimo e prazo (RF05)");
+        secao("Empréstimo, prazo e devolução (RF05, RF06, RN06 e RN09)");
         Emprestimo aluno = emprestimos.emprestar("A1", "L2");
         Emprestimo professor = emprestimos.emprestar("P1", "L2");
         verificar("aluno tem 7 dias", aluno.getDataPrevista().equals(LocalDate.of(2026, 11, 8)));
