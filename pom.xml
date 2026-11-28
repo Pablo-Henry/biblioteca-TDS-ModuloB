@@ -10,6 +10,6 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <exec.mainClass>br.com.biblioteca.prototipo.BibliotecaPrototipo</exec.mainClass>
+        <exec.mainClass>br.com.biblioteca.Main</exec.mainClass>
     </properties>
 </project>
