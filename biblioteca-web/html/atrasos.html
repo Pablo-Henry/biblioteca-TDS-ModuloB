@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Livros em atraso — Biblioteca Escolar</title>
+  <meta name="description" content="Veja os empréstimos atrasados, os dias de atraso, a multa de cada leitor e registre a devolução direto na lista.">
+  <meta name="theme-color" content="#8A1A2C">
+  <script src="../javascript/inicio.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="c-wine" cx="24" cy="24" r="24"/><rect class="c-cream" x="12" y="14" width="6" height="20" rx="1.5"/><rect class="c-blush" x="20" y="11" width="6" height="23" rx="1.5"/><rect class="c-coral" x="28" y="16" width="6" height="18" rx="1.5" transform="rotate(8 31 25)"/></svg>
+        <span>Biblioteca Escolar</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only">Abrir menu de navegação</span>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="menu-principal" data-nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="leitores.html">Leitores</a></li>
+          <li><a href="emprestimos.html">Empréstimos</a></li>
+          <li><a href="atrasos.html" aria-current="page">Atrasos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="container page-head" aria-labelledby="titulo-pagina">
+      <p class="eyebrow">Controle</p>
+      <h1 id="titulo-pagina">Livros em atraso</h1>
+      <p class="lead">Multa = dias de atraso × valor diário do tipo de leitor: <span id="txt-multas"></span>.</p>
+    </section>
+
+    <section class="container" aria-label="Resumo dos atrasos">
+      <div class="stats stats--3" data-anim="stagger">
+        <div class="card stat" data-anim-item>
+          <p class="stat__value" id="res-qtd">0</p>
+          <p class="stat__label">Empréstimos em atraso</p>
+        </div>
+        <div class="card card--wine stat" data-anim-item>
+          <p class="stat__value stat__value--money" id="res-multa">R$ 0,00</p>
+          <p class="stat__label">Total de multas acumuladas</p>
+        </div>
+        <div class="card stat" data-anim-item>
+          <p class="stat__value stat__value--text" id="res-leitor">Nenhum</p>
+          <p class="stat__label" id="res-leitor-detalhe">Leitor com mais atraso</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="titulo-lista">
+      <div class="container">
+        <div class="list-head">
+          <h2 id="titulo-lista">Atrasados hoje, <span id="txt-hoje"></span></h2>
+          <button class="btn btn--secondary" type="button" id="atualizar">Atualizar lista</button>
+        </div>
+        <p class="caption" id="nota-data">Para simular outro dia, ajuste a data de demonstração no rodapé da página. A lista e as multas se recalculam na hora.</p>
+        <p class="sr-only" id="aviso-atualizar" role="status" aria-live="polite"></p>
+        <div class="callout callout--alerta mt-4" id="confirmar-devolucao" role="group" aria-labelledby="confirmar-titulo" tabindex="-1" hidden>
+          <h3 id="confirmar-titulo">Confirmar devolução com multa</h3>
+          <p id="confirmar-texto"></p>
+          <div class="cluster">
+            <button class="btn btn--primary" type="button" id="confirmar-ok">Confirmar devolução</button>
+            <button class="btn btn--secondary" type="button" id="confirmar-cancelar">Cancelar</button>
+          </div>
+        </div>
+        <div class="table-wrap mt-4" id="tabela-wrap">
+          <table class="table table--stack">
+            <caption class="sr-only">Empréstimos em atraso, do maior para o menor atraso</caption>
+            <thead><tr><th scope="col">Leitor</th><th scope="col">Tipo</th><th scope="col">Livro</th><th scope="col">Prevista</th><th scope="col" class="num">Dias de atraso</th><th scope="col" class="num">Multa</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+            <tbody id="lista-atrasos"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="vazio" hidden>
+          <h2>Nenhum livro em atraso</h2>
+          <p>Todos os empréstimos estão dentro do prazo em <span id="vazio-data"></span>. Avance a data de demonstração no rodapé para ver as multas em ação.</p>
+          <a class="btn btn--primary" href="emprestimos.html">Ver empréstimos em aberto<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p><strong>Biblioteca Escolar</strong> · Projeto Integrador, Etapa 8</p>
+          <p class="mt-4">Aluno: 7 dias, até 3 livros, multa de R$ 1,00 por dia. Professor: 14 dias, até 5 livros, multa de R$ 0,50 por dia.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <ul>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="index.html#regras">Regras de empréstimo</a></li>
+            <li><a href="atrasos.html">Atrasos</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="demo-bar" data-demo-controls></div>
+    </div>
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="../javascript/regras.js" defer></script>
+  <script src="../javascript/dados.js" defer></script>
+  <script src="../javascript/ui.js" defer></script>
+  <script src="../javascript/atrasos.js" defer></script>
+  <script src="../javascript/animacoes.js" defer></script>
+</body>
+</html>

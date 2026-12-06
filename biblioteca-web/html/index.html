@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca Escolar — empréstimos com prazo e multa calculados</title>
+  <meta name="description" content="Sistema de biblioteca escolar: cadastre livros e leitores, registre empréstimos por matrícula e ISBN e acompanhe devoluções e atrasos.">
+  <meta name="theme-color" content="#8A1A2C">
+  <script src="../javascript/inicio.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="c-wine" cx="24" cy="24" r="24"/><rect class="c-cream" x="12" y="14" width="6" height="20" rx="1.5"/><rect class="c-blush" x="20" y="11" width="6" height="23" rx="1.5"/><rect class="c-coral" x="28" y="16" width="6" height="18" rx="1.5" transform="rotate(8 31 25)"/></svg>
+        <span>Biblioteca Escolar</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only">Abrir menu de navegação</span>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="menu-principal" data-nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="leitores.html">Leitores</a></li>
+          <li><a href="emprestimos.html">Empréstimos</a></li>
+          <li><a href="atrasos.html">Atrasos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="container">
+        <div class="hero__panel" data-anim="hero">
+          <div class="hero__copy">
+            <p class="eyebrow" data-hero-fade>Biblioteca escolar</p>
+            <h1 id="titulo-hero">
+              <span class="line"><span class="line__inner" data-hero-line>Empréstimo feito,</span></span>
+              <span class="line"><span class="line__inner" data-hero-line>devolução marcada.</span></span>
+            </h1>
+            <p class="lead" data-hero-fade>Cadastre livros e leitores, empreste por matrícula e ISBN e deixe o sistema aplicar o prazo, o limite e a multa de cada perfil, aluno ou professor.</p>
+            <div class="cluster hero__actions" data-hero-fade>
+              <a class="btn btn--primary" href="catalogo.html">Ver catálogo<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span></a>
+              <a class="btn btn--secondary" href="emprestimos.html">Novo empréstimo</a>
+            </div>
+          </div>
+
+          <div class="hero__art">
+            <svg class="hero__art-bg" viewBox="0 0 640 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <circle class="c-coral" cx="560" cy="60" r="150" opacity=".55"/>
+            <circle class="c-coral-soft" cx="40" cy="520" r="190" opacity=".28"/>
+            <path class="s-blush" d="M-20 420 Q 200 300 420 380 T 700 330" fill="none" stroke-opacity=".35" stroke-width="2"/>
+            <path class="s-blush" d="M-20 450 Q 200 330 420 410 T 700 360" fill="none" stroke-opacity=".2" stroke-width="2"/>
+            <g opacity=".5">
+              <rect class="c-wine-deep" x="40" y="250" width="46" height="250" rx="8"/>
+              <rect class="c-blush" x="94" y="200" width="40" height="300" rx="8"/>
+              <rect class="c-coral" x="142" y="280" width="52" height="220" rx="8"/>
+              <rect class="c-blush" x="460" y="300" width="44" height="220" rx="8"/>
+              <rect class="c-wine-deep" x="512" y="230" width="52" height="290" rx="8"/>
+              <rect class="c-coral-soft" x="572" y="320" width="40" height="200" rx="8"/>
+            </g>
+          </svg>
+            <div class="card card--glass quick-loan" data-hero-card>
+              <h2 id="titulo-emprestimo">Empréstimo rápido</h2>
+              <form id="form-emprestimo" novalidate aria-labelledby="titulo-emprestimo">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="matricula">Matrícula do leitor</label>
+                    <input class="input" id="matricula" name="matricula" type="text" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: A1 ou P1">
+                  </div>
+                  <div class="field">
+                    <label for="isbn">Livro (ISBN)</label>
+                    <select class="select" id="isbn" name="isbn" required>
+                      <option value="">Carregando acervo…</option>
+                    </select>
+                  </div>
+                  <p class="field__hint">Prazo pelo perfil: aluno 7 dias, professor 14 dias.</p>
+                  <button class="btn btn--primary btn--block" type="submit">Registrar empréstimo<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span></button>
+                  <div class="quick-loan__preview" id="previa-emprestimo" role="status" aria-live="polite">Digite a matrícula e escolha um livro para ver a validação.</div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="titulo-passos">
+      <div class="container">
+        <div class="section-head" data-anim="reveal">
+          <p class="eyebrow">Como funciona</p>
+          <h2 id="titulo-passos">Três passos para emprestar</h2>
+        </div>
+        <ol class="steps list-reset" data-anim="stagger">
+          <li class="card step" data-anim-item>
+            <div class="step__head">
+              <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18v15H6.5A1.5 1.5 0 0 0 5 19.5v-15z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H18v-3"/><path d="M12 7v7M8.5 10.5h7"/></svg></span>
+              <h3>1. Cadastrar</h3>
+            </div>
+            <p>Registre cada livro com título, autor, ISBN e número de exemplares, e cada leitor com matrícula e tipo: aluno ou professor.</p>
+          </li>
+          <li class="card step" data-anim-item>
+            <div class="step__head">
+              <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg></span>
+              <h3>2. Emprestar</h3>
+            </div>
+            <p>Informe a matrícula e o ISBN. O sistema confere exemplar, limite e atrasos e já calcula a data prevista de devolução.</p>
+          </li>
+          <li class="card step" data-anim-item>
+            <div class="step__head">
+              <span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/><path d="M9 12.5l2 2 4-4.5"/></svg></span>
+              <h3>3. Devolver</h3>
+            </div>
+            <p>Registre a devolução. Se passou do prazo, a multa por dia de atraso é calculada na hora, conforme o perfil do leitor.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section--tight" id="acervo" aria-labelledby="titulo-acervo">
+      <div class="container">
+        <div class="section-head" data-anim="reveal">
+          <p class="eyebrow">Números do acervo</p>
+          <h2 id="titulo-acervo">O acervo hoje</h2>
+        </div>
+        <div class="stats" data-anim="stagger">
+          <div class="card stat" data-anim-item>
+            <p class="stat__value" data-anim="count" data-count-to="0" id="num-livros">0</p>
+            <p class="stat__label">Títulos no acervo<small id="num-exemplares"></small></p>
+          </div>
+          <div class="card stat" data-anim-item>
+            <p class="stat__value" data-anim="count" data-count-to="0" id="num-leitores">0</p>
+            <p class="stat__label">Leitores cadastrados</p>
+          </div>
+          <div class="card stat" data-anim-item>
+            <p class="stat__value" data-anim="count" data-count-to="0" id="num-abertos">0</p>
+            <p class="stat__label">Empréstimos abertos</p>
+          </div>
+          <div class="card card--wine stat" data-anim-item>
+            <p class="stat__value" data-anim="count" data-count-to="0" id="num-atrasos">0</p>
+            <p class="stat__label">Em atraso<small>Na data de <span id="num-data"></span></small></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="regras" aria-labelledby="titulo-regras">
+      <div class="container">
+        <div class="card card--wine rules" data-anim="reveal">
+          <div>
+            <p class="eyebrow">Regras de empréstimo</p>
+            <h2 id="titulo-regras">Cada perfil, seu prazo</h2>
+            <p class="mt-4">O sistema aplica as mesmas regras em todo empréstimo, sem conta de cabeça e sem exceções esquecidas.</p>
+            <ul class="rule-list rules__general" aria-label="Regras gerais">
+              <li>Leitor com livro atrasado não faz novo empréstimo.</li>
+              <li>O mesmo livro não pode ficar duas vezes em aberto com o mesmo leitor.</li>
+              <li>A multa conta a partir do dia seguinte à data prevista.</li>
+            </ul>
+          </div>
+          <div class="rules__types">
+            <section class="rule-type" aria-labelledby="regra-aluno">
+              <h3 id="regra-aluno">Aluno</h3>
+              <ul class="rule-list">
+                <li><span><strong data-regra="ALUNO.prazo">7 dias</strong> de prazo de devolução</span></li>
+                <li><span>Até <strong data-regra="ALUNO.limite">3 livros</strong> ao mesmo tempo</span></li>
+                <li><span>Multa de <strong data-regra="ALUNO.multaDia">R$ 1,00</strong> por dia de atraso</span></li>
+              </ul>
+            </section>
+            <section class="rule-type" aria-labelledby="regra-professor">
+              <h3 id="regra-professor">Professor</h3>
+              <ul class="rule-list">
+                <li><span><strong data-regra="PROFESSOR.prazo">14 dias</strong> de prazo de devolução</span></li>
+                <li><span>Até <strong data-regra="PROFESSOR.limite">5 livros</strong> ao mesmo tempo</span></li>
+                <li><span>Multa de <strong data-regra="PROFESSOR.multaDia">R$ 0,50</strong> por dia de atraso</span></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="titulo-cta">
+      <div class="container">
+        <div class="cta-dark" data-anim="reveal">
+          <h2 id="titulo-cta">Comece pelo primeiro livro da estante.</h2>
+          <p>Cadastre um título no catálogo e registre o primeiro empréstimo em menos de um minuto.</p>
+          <div class="cluster">
+            <a class="btn btn--primary" href="catalogo.html#cadastro">Cadastrar livro<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span></a>
+            <a class="btn btn--secondary btn--on-dark" href="atrasos.html">Ver atrasos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p><strong>Biblioteca Escolar</strong> · Projeto Integrador, Etapa 8</p>
+          <p class="mt-4">Aluno: 7 dias, até 3 livros, multa de R$ 1,00 por dia. Professor: 14 dias, até 5 livros, multa de R$ 0,50 por dia.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <ul>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="index.html#regras">Regras de empréstimo</a></li>
+            <li><a href="atrasos.html">Atrasos</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="demo-bar" data-demo-controls></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="../javascript/regras.js" defer></script>
+  <script src="../javascript/dados.js" defer></script>
+  <script src="../javascript/ui.js" defer></script>
+  <script src="../javascript/home.js" defer></script>
+  <script src="../javascript/animacoes.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de livros — Biblioteca Escolar</title>
+  <meta name="description" content="Busque livros por título, filtre por disponibilidade e autor, e cadastre novos títulos no acervo da biblioteca escolar.">
+  <meta name="theme-color" content="#8A1A2C">
+  <script src="../javascript/inicio.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="c-wine" cx="24" cy="24" r="24"/><rect class="c-cream" x="12" y="14" width="6" height="20" rx="1.5"/><rect class="c-blush" x="20" y="11" width="6" height="23" rx="1.5"/><rect class="c-coral" x="28" y="16" width="6" height="18" rx="1.5" transform="rotate(8 31 25)"/></svg>
+        <span>Biblioteca Escolar</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only">Abrir menu de navegação</span>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="menu-principal" data-nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+          <li><a href="leitores.html">Leitores</a></li>
+          <li><a href="emprestimos.html">Empréstimos</a></li>
+          <li><a href="atrasos.html">Atrasos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="container page-head" aria-labelledby="titulo-pagina">
+      <p class="eyebrow">Acervo</p>
+      <h1 id="titulo-pagina">Catálogo de livros</h1>
+      <p class="lead">Busque por título, filtre por disponibilidade ou autor e cadastre novos livros no acervo.</p>
+    </section>
+
+    <section class="container" aria-label="Busca e filtros">
+      <div class="toolbar">
+        <form class="search-bar" role="search" id="form-busca" autocomplete="off" novalidate>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <label class="sr-only" for="busca">Buscar por título</label>
+          <input id="busca" name="busca" type="search" placeholder="Buscar por título, ex.: código limpo" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        </form>
+        <div class="filters">
+          <fieldset class="pill-group" id="filtro-disp">
+            <legend>Disponibilidade</legend>
+            <label class="pill"><input type="radio" name="disponibilidade" value="todos" checked><span>Todos</span></label>
+            <label class="pill"><input type="radio" name="disponibilidade" value="disponiveis"><span>Disponíveis</span></label>
+            <label class="pill"><input type="radio" name="disponibilidade" value="indisponiveis"><span>Indisponíveis</span></label>
+          </fieldset>
+          <div class="field">
+            <label for="filtro-autor">Autor</label>
+            <select class="select" id="filtro-autor" name="autor">
+              <option value="">Todos os autores</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sr-only">Resultados</h2>
+      <div class="results-bar">
+        <p class="results-count" id="contagem" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="btn btn--secondary btn--sm" type="button" id="limpar-filtros" hidden>Limpar filtros</button>
+      </div>
+
+      <ul class="book-grid" id="lista-livros" aria-label="Livros do acervo"></ul>
+
+      <div class="empty-state" id="vazio" hidden>
+        <h2 id="vazio-titulo">Nenhum livro encontrado</h2>
+        <p id="vazio-texto"></p>
+        <div class="cluster">
+          <button class="btn btn--primary" type="button" id="vazio-limpar">Limpar filtros<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span></button>
+          <a class="btn btn--secondary" href="#cadastro">Cadastrar este livro</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" id="cadastro" aria-labelledby="titulo-cadastro">
+      <div class="container">
+        <div class="form-card" data-anim="reveal">
+          <div class="form-card__head">
+            <p class="eyebrow">Novo título</p>
+            <h2 id="titulo-cadastro">Cadastrar novo livro</h2>
+            <p class="muted">Preencha os quatro campos. O ISBN precisa ser único: para mais cópias de um livro já cadastrado, aumente os exemplares do livro existente.</p>
+          </div>
+          <form id="form-livro" novalidate aria-labelledby="titulo-cadastro">
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="titulo">Título</label>
+                <input class="input" id="titulo" name="titulo" type="text" required autocomplete="off" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="autor">Autor</label>
+                <input class="input" id="autor" name="autor" type="text" required autocomplete="off" maxlength="80">
+              </div>
+              <div class="field">
+                <label for="isbn">ISBN</label>
+                <input class="input" id="isbn" name="isbn" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" maxlength="17" aria-describedby="dica-isbn" placeholder="9780132350884">
+                <p class="field__hint" id="dica-isbn">Digite os números do código de barras, com ou sem hífens.</p>
+              </div>
+              <div class="field">
+                <label for="total">Número de exemplares</label>
+                <input class="input" id="total" name="total" type="number" inputmode="numeric" required min="1" step="1" value="1" autocomplete="off">
+              </div>
+              <div class="form-summary col-span-2" data-form-summary role="alert" hidden></div>
+              <div class="form-actions col-span-2">
+                <button class="btn btn--primary" type="submit">Salvar livro<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span></button>
+                <button class="btn btn--secondary" type="reset" id="limpar-form">Limpar</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p><strong>Biblioteca Escolar</strong> · Projeto Integrador, Etapa 8</p>
+          <p class="mt-4">Aluno: 7 dias, até 3 livros, multa de R$ 1,00 por dia. Professor: 14 dias, até 5 livros, multa de R$ 0,50 por dia.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <ul>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="index.html#regras">Regras de empréstimo</a></li>
+            <li><a href="atrasos.html">Atrasos</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="demo-bar" data-demo-controls></div>
+    </div>
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="../javascript/regras.js" defer></script>
+  <script src="../javascript/dados.js" defer></script>
+  <script src="../javascript/ui.js" defer></script>
+  <script src="../javascript/catalogo.js" defer></script>
+  <script src="../javascript/animacoes.js" defer></script>
+</body>
+</html>

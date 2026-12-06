@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empréstimos e devoluções — Biblioteca Escolar</title>
+  <meta name="description" content="Empreste livros por matrícula, registre devoluções com multa calculada e acompanhe os empréstimos em aberto.">
+  <meta name="theme-color" content="#8A1A2C">
+  <script src="../javascript/inicio.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="c-wine" cx="24" cy="24" r="24"/><rect class="c-cream" x="12" y="14" width="6" height="20" rx="1.5"/><rect class="c-blush" x="20" y="11" width="6" height="23" rx="1.5"/><rect class="c-coral" x="28" y="16" width="6" height="18" rx="1.5" transform="rotate(8 31 25)"/></svg>
+        <span>Biblioteca Escolar</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only">Abrir menu de navegação</span>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="menu-principal" data-nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="leitores.html">Leitores</a></li>
+          <li><a href="emprestimos.html" aria-current="page">Empréstimos</a></li>
+          <li><a href="atrasos.html">Atrasos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="container page-head" aria-labelledby="titulo-pagina">
+      <p class="eyebrow">Circulação</p>
+      <h1 id="titulo-pagina">Empréstimos e devoluções</h1>
+      <p class="lead">Empreste um livro por matrícula ou registre a devolução. A multa é calculada na hora, pela data de hoje.</p>
+    </section>
+
+    <section class="container" aria-label="Operações">
+      <div class="form-card" data-anim="reveal">
+        <div class="tabs" role="tablist" aria-label="Operação">
+          <button class="tab" type="button" role="tab" id="aba-emprestar" aria-controls="painel-emprestar" aria-selected="true">Emprestar</button>
+          <button class="tab" type="button" role="tab" id="aba-devolver" aria-controls="painel-devolver" aria-selected="false" tabindex="-1">Devolver</button>
+        </div>
+
+        <div role="tabpanel" id="painel-emprestar" aria-labelledby="aba-emprestar" class="op-panel">
+          <div class="form-card__head">
+            <h2>Emprestar um livro</h2>
+            <p class="muted">Informe a matrícula e escolha o livro. Confira a data prevista antes de confirmar.</p>
+          </div>
+          <form id="form-emprestar" novalidate aria-labelledby="aba-emprestar">
+            <div class="op-grid">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="emp-matricula">Matrícula do leitor</label>
+                  <input class="input" id="emp-matricula" name="matricula" type="text" required autocomplete="off" spellcheck="false" maxlength="20">
+                </div>
+                <div class="field">
+                  <label for="emp-isbn">Livro</label>
+                  <select class="select" id="emp-isbn" name="isbn" required></select>
+                </div>
+                <div class="form-summary" data-form-summary role="alert" hidden></div>
+                <div class="form-actions">
+                  <button class="btn btn--primary" type="submit">Confirmar empréstimo<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span></button>
+                  <button class="btn btn--secondary" type="reset">Limpar</button>
+                </div>
+              </div>
+              <div class="preview" id="prev-emprestar" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </form>
+        </div>
+
+        <div role="tabpanel" id="painel-devolver" aria-labelledby="aba-devolver" class="op-panel" hidden>
+          <div class="form-card__head">
+            <h2>Devolver um livro</h2>
+            <p class="muted">Informe a matrícula e escolha entre os livros que o leitor tem em aberto.</p>
+          </div>
+          <form id="form-devolver" novalidate aria-labelledby="aba-devolver">
+            <div class="op-grid">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="dev-matricula">Matrícula do leitor</label>
+                  <input class="input" id="dev-matricula" name="matricula" type="text" required autocomplete="off" spellcheck="false" maxlength="20">
+                </div>
+                <div class="field">
+                  <label for="dev-isbn">Livro em aberto</label>
+                  <select class="select" id="dev-isbn" name="isbn" required></select>
+                </div>
+                <div class="form-summary" data-form-summary role="alert" hidden></div>
+                <div class="form-actions">
+                  <button class="btn btn--primary" type="submit" id="dev-confirmar">Confirmar devolução<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span></button>
+                  <button class="btn btn--secondary" type="reset">Limpar</button>
+                </div>
+              </div>
+              <div class="preview" id="prev-devolver" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="callout" id="resultado" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="titulo-abertos">
+      <div class="container">
+        <div class="list-head">
+          <h2 id="titulo-abertos">Empréstimos em aberto</h2>
+          <p class="results-count" id="contagem" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div class="table-wrap mt-4">
+          <table class="table table--stack">
+            <caption class="sr-only">Empréstimos em aberto, do vencimento mais próximo ao mais distante</caption>
+            <thead><tr><th scope="col">Leitor</th><th scope="col">Livro</th><th scope="col">Retirada</th><th scope="col">Prevista</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+            <tbody id="lista-abertos"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="vazio" hidden>
+          <h2>Nenhum empréstimo em aberto</h2>
+          <p>Todos os livros estão na estante. Registre um novo empréstimo no formulário acima.</p>
+          <button class="btn btn--primary" type="button" id="vazio-emprestar">Emprestar um livro<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p><strong>Biblioteca Escolar</strong> · Projeto Integrador, Etapa 8</p>
+          <p class="mt-4">Aluno: 7 dias, até 3 livros, multa de R$ 1,00 por dia. Professor: 14 dias, até 5 livros, multa de R$ 0,50 por dia.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <ul>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="index.html#regras">Regras de empréstimo</a></li>
+            <li><a href="atrasos.html">Atrasos</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="demo-bar" data-demo-controls></div>
+    </div>
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="../javascript/regras.js" defer></script>
+  <script src="../javascript/dados.js" defer></script>
+  <script src="../javascript/ui.js" defer></script>
+  <script src="../javascript/emprestimos.js" defer></script>
+  <script src="../javascript/animacoes.js" defer></script>
+</body>
+</html>

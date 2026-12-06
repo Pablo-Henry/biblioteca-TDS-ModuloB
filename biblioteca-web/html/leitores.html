@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leitores — Biblioteca Escolar</title>
+  <meta name="description" content="Cadastre alunos e professores, veja o limite de livros, a situação de cada leitor e busque por nome ou matrícula.">
+  <meta name="theme-color" content="#8A1A2C">
+  <script src="../javascript/inicio.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="c-wine" cx="24" cy="24" r="24"/><rect class="c-cream" x="12" y="14" width="6" height="20" rx="1.5"/><rect class="c-blush" x="20" y="11" width="6" height="23" rx="1.5"/><rect class="c-coral" x="28" y="16" width="6" height="18" rx="1.5" transform="rotate(8 31 25)"/></svg>
+        <span>Biblioteca Escolar</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only">Abrir menu de navegação</span>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="menu-principal" data-nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="leitores.html" aria-current="page">Leitores</a></li>
+          <li><a href="emprestimos.html">Empréstimos</a></li>
+          <li><a href="atrasos.html">Atrasos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="container page-head" aria-labelledby="titulo-pagina">
+      <p class="eyebrow">Pessoas</p>
+      <h1 id="titulo-pagina">Leitores</h1>
+      <p class="lead">Cadastre alunos e professores. Prazo, limite e multa de cada tipo valem automaticamente em todo empréstimo.</p>
+    </section>
+
+    <section class="container" aria-label="Cadastro e regras">
+      <div class="split">
+        <div class="form-card" data-anim="reveal">
+          <div class="form-card__head">
+            <p class="eyebrow">Novo leitor</p>
+            <h2 id="titulo-cadastro">Cadastrar leitor</h2>
+          </div>
+          <form id="form-leitor" novalidate aria-labelledby="titulo-cadastro">
+            <div class="form-grid">
+              <div class="field">
+                <label for="matricula">Matrícula</label>
+                <input class="input" id="matricula" name="matricula" type="text" required autocomplete="off" spellcheck="false" maxlength="20" aria-describedby="dica-matricula">
+                <p class="field__hint" id="dica-matricula">Cada leitor tem uma matrícula única, por exemplo A5 ou P2.</p>
+              </div>
+              <div class="field">
+                <label for="nome">Nome completo</label>
+                <input class="input" id="nome" name="nome" type="text" required autocomplete="off" maxlength="80">
+              </div>
+              <div class="field">
+                <label for="tipo">Tipo de leitor</label>
+                <select class="select" id="tipo" name="tipo" required aria-describedby="regra-tipo"></select>
+                <p class="field__hint" id="regra-tipo" aria-live="polite">Escolha o tipo para ver prazo, limite e multa.</p>
+              </div>
+              <div class="form-summary" data-form-summary role="alert" hidden></div>
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">Cadastrar leitor<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></span></button>
+                <button class="btn btn--secondary" type="reset">Limpar</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card card--wine rules-panel" data-anim="reveal">
+          <h2 id="titulo-regras">Regras de empréstimo</h2>
+          <div class="rules-panel__types" id="cards-regras"></div>
+          <p class="rules-panel__note">Leitor com livro atrasado só volta a emprestar depois de devolver.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="titulo-lista">
+      <div class="container">
+        <div class="list-head">
+          <h2 id="titulo-lista">Lista de leitores</h2>
+          <form class="search-bar" role="search" id="form-busca" autocomplete="off" novalidate>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <label class="sr-only" for="busca">Buscar leitor por nome ou matrícula</label>
+            <input id="busca" name="busca" type="search" placeholder="Buscar por nome ou matrícula" spellcheck="false" enterkeyhint="search">
+          </form>
+        </div>
+        <p class="results-count" id="contagem" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="table-wrap mt-4" id="tabela-wrap">
+          <table class="table table--stack">
+            <caption class="sr-only">Leitores cadastrados</caption>
+            <thead><tr><th scope="col">Nome</th><th scope="col">Matrícula</th><th scope="col">Tipo</th><th scope="col" class="num">Em aberto</th><th scope="col">Situação</th></tr></thead>
+            <tbody id="lista-leitores"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="vazio" hidden>
+          <h2>Nenhum leitor encontrado</h2>
+          <p id="vazio-texto"></p>
+          <button class="btn btn--secondary" type="button" id="vazio-limpar">Limpar busca</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p><strong>Biblioteca Escolar</strong> · Projeto Integrador, Etapa 8</p>
+          <p class="mt-4">Aluno: 7 dias, até 3 livros, multa de R$ 1,00 por dia. Professor: 14 dias, até 5 livros, multa de R$ 0,50 por dia.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <ul>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="index.html#regras">Regras de empréstimo</a></li>
+            <li><a href="atrasos.html">Atrasos</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="demo-bar" data-demo-controls></div>
+    </div>
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="../javascript/regras.js" defer></script>
+  <script src="../javascript/dados.js" defer></script>
+  <script src="../javascript/ui.js" defer></script>
+  <script src="../javascript/leitores.js" defer></script>
+  <script src="../javascript/animacoes.js" defer></script>
+</body>
+</html>
